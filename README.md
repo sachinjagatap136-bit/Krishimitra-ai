@@ -21,10 +21,30 @@ A complete, modular, AI-powered smart farming web platform designed for Indian f
 14. **General AI Chatbot** — Multilingual step-by-step agricultural assistant.
 
 ## Running Locally
+
+### Option 1: Standalone Full Web App
 ```powershell
 python run.py
 ```
 Then open `http://127.0.0.1:8000` in your browser.
+
+### Option 2: Streamlit App / Streamlit Community Cloud Deployment
+```powershell
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+When deploying on **Streamlit Community Cloud (`share.streamlit.io`)**:
+1. Connect your GitHub repository (`sachinjagatap136-bit/Krishimitra-ai-farmer`), branch `main`.
+2. Set **Main file path** to:
+   ```
+   streamlit_app.py
+   ```
+3. (Optional) Add your keys under **App Settings → Secrets**:
+   ```toml
+   GEMINI_API_KEY = "your-gemini-key"
+   DATA_GOV_API_KEY = "your-data-gov-key"
+   ```
 
 ### Optional Live API Integrations
 - **Gemini AI (Vision + Chat + Bargaining LLM):** Set `GEMINI_API_KEY` environment variable or enter it in **Profile & History → Runtime API Keys**.
