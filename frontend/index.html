@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiMitra – AI Smart Farmer Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <!-- Animated Landing Page -->
+  <section id="landing-view" class="landing-shell">
+    <div class="landing-bg-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <header class="landing-header container">
+      <div class="brand-mark">
+        <span class="brand-icon" aria-hidden="true">🌱</span>
+        <div>
+          <span class="brand-name">KrishiMitra</span>
+          <span class="brand-tag">AI Smart Farmer Assistant</span>
+        </div>
+      </div>
+      <div class="landing-actions">
+        <select id="landing-lang-select" class="lang-pill" aria-label="Choose language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="kn">ಕನ್ನಡ</option>
+        </select>
+        <button id="landing-login-btn" class="btn btn-outline">Sign In / Register</button>
+        <button id="landing-enter-btn" class="btn btn-primary">Open Dashboard →</button>
+      </div>
+    </header>
+
+    <section class="landing-hero container">
+      <div class="hero-copy animate-rise">
+        <div class="hero-badge">🌾 Built for Indian Farmers · English · हिन्दी · ಕನ್ನಡ</div>
+        <h1 id="hero-title">Grow Smarter, Cut Costs &amp; Earn Fair Mandi Prices</h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          A complete AI farming ecosystem—from soil salinity &amp; leaf disease checks to weather alerts,
+          fertilizer planning, voice assistance, and an interactive Mandi Bargaining Simulator.
+        </p>
+
+        <div class="hero-cta-row">
+          <button id="hero-demo-btn" class="btn btn-primary btn-lg">
+            <span>🚜 Try Demo Farmer Account</span>
+          </button>
+          <button id="hero-explore-btn" class="btn btn-soft btn-lg">
+            <span>Explore Tools Free</span>
+          </button>
+        </div>
+
+        <div class="journey-strip" aria-label="Farming value chain">
+          <span class="journey-pill">1. Understand Soil</span>
+          <span class="journey-arrow">→</span>
+          <span class="journey-pill">2. Healthy Crops</span>
+          <span class="journey-arrow">→</span>
+          <span class="journey-pill">3. Prevent Disease</span>
+          <span class="journey-arrow">→</span>
+          <span class="journey-pill">4. Cut Expenses</span>
+          <span class="journey-arrow">→</span>
+          <span class="journey-pill">5. Bargain &amp; Sell Fair</span>
+        </div>
+      </div>
+
+      <div class="hero-visual animate-float" aria-hidden="true">
+        <div class="hero-card-scene">
+          <!-- Custom SVG Farm Ecosystem Illustration -->
+          <svg viewBox="0 0 460 360" class="farm-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e8f8ee" />
+                <stop offset="100%" stop-color="#ffffff" />
+              </linearGradient>
+              <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#16a34a" />
+                <stop offset="100%" stop-color="#15803d" />
+              </linearGradient>
+              <linearGradient id="hill2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#16a34a" />
+              </linearGradient>
+            </defs>
+            <rect width="460" height="360" rx="28" fill="url(#skyGrad)" />
+            <!-- Sun -->
+            <circle cx="375" cy="72" r="34" fill="#fde047" opacity="0.85" class="svg-sun" />
+            <circle cx="375" cy="72" r="46" fill="#fef08a" opacity="0.35" />
+            <!-- Clouds -->
+            <g class="svg-cloud" fill="#ffffff" opacity="0.92">
+              <ellipse cx="110" cy="72" rx="34" ry="16" />
+              <ellipse cx="132" cy="64" rx="24" ry="18" />
+              <ellipse cx="92" cy="74" rx="20" ry="13" />
+            </g>
+            <!-- Rolling green hills -->
+            <path d="M0 245 Q130 185 260 235 T460 215 L460 360 L0 360 Z" fill="url(#hill2)" />
+            <path d="M0 278 Q160 230 310 275 T460 262 L460 360 L0 360 Z" fill="url(#hill1)" />
+            <!-- Crop rows -->
+            <g stroke="#86efac" stroke-width="3" stroke-linecap="round" opacity="0.7">
+              <path d="M40 335 Q120 290 210 335" fill="none" />
+              <path d="M120 345 Q220 295 330 345" fill="none" />
+              <path d="M240 345 Q340 295 430 345" fill="none" />
+            </g>
+            <!-- Growing sprouts -->
+            <g class="svg-sprout">
+              <path d="M115 268 L115 224" stroke="#14532d" stroke-width="4" stroke-linecap="round" />
+              <path d="M115 244 C95 232 90 214 112 222 C115 228 115 238 115 244 Z" fill="#4ade80" />
+              <path d="M115 236 C135 222 142 206 118 216 C115 222 115 230 115 236 Z" fill="#22c55e" />
+            </g>
+            <g class="svg-sprout-delay">
+              <path d="M225 256 L225 202" stroke="#14532d" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M225 226 C200 212 195 190 221 200 C225 208 225 218 225 226 Z" fill="#4ade80" />
+              <path d="M225 216 C250 200 256 180 229 192 C225 200 225 208 225 216 Z" fill="#16a34a" />
+            </g>
+          </svg>
+          <!-- Floating preview badges -->
+          <div class="float-stat stat-1">
+            <span>🤝 Bargaining Coach</span>
+            <strong>₹3,000 → ₹4,750</strong>
+          </div>
+          <div class="float-stat stat-2">
+            <span>🧪 Soil EC Check</span>
+            <strong>Salinity &amp; Crops</strong>
+          </div>
+          <div class="float-stat stat-3">
+            <span>🎙️ Voice Assistant</span>
+            <strong>EN · हिं · ಕ</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-features container">
+      <div class="feature-preview-grid">
+        <div class="preview-chip">🔬 AI Disease Photo Scan</div>
+        <div class="preview-chip">🧪 Soil Salinity &amp; pH</div>
+        <div class="preview-chip">🌿 Organic &amp; NPK Guide</div>
+        <div class="preview-chip">🤝 Bargaining Simulator</div>
+        <div class="preview-chip">📊 Mandi Intelligence</div>
+        <div class="preview-chip">🌦️ Live Open-Meteo Weather</div>
+        <div class="preview-chip">🗓️ 8-Stage Crop Planner</div>
+        <div class="preview-chip">💰 Profit &amp; Break-Even</div>
+      </div>
+    </section>
+  </section>
+
+  <!-- Main Ecosystem App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar" aria-label="Main Navigation">
+      <div class="sidebar-header">
+        <div class="brand-mark small" id="nav-home-brand" role="button" tabindex="0">
+          <span class="brand-icon">🌱</span>
+          <div>
+            <span class="brand-name">KrishiMitra</span>
+            <span class="brand-tag">Smart Farm OS</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav id="sidebar-nav" class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard"><span>🏡</span><span data-i18n="nav_dashboard">Dashboard</span></button>
+        <button class="nav-item" data-view="chatbot"><span>🤖</span><span data-i18n="nav_chatbot">AI Chatbot &amp; Voice</span></button>
+        <button class="nav-item" data-view="disease"><span>🔬</span><span data-i18n="nav_disease">Disease Detection</span></button>
+        <button class="nav-item" data-view="soil"><span>🧪</span><span data-i18n="nav_soil">Soil &amp; Salinity</span></button>
+        <button class="nav-item" data-view="fertilizer"><span>🌿</span><span data-i18n="nav_fertilizer">Fertilizer &amp; Manure</span></button>
+        <button class="nav-item highlight-nav" data-view="bargaining"><span>🤝</span><span data-i18n="nav_bargaining">Bargaining Simulator</span></button>
+        <button class="nav-item" data-view="mandi"><span>📊</span><span data-i18n="nav_mandi">Mandi Intelligence</span></button>
+        <button class="nav-item" data-view="weather"><span>🌦️</span><span data-i18n="nav_weather">Smart Weather</span></button>
+        <button class="nav-item" data-view="planner"><span>🗓️</span><span data-i18n="nav_planner">Crop Planner</span></button>
+        <button class="nav-item" data-view="profit"><span>💰</span><span data-i18n="nav_profit">Profit Calculator</span></button>
+        <button class="nav-item" data-view="water"><span>💧</span><span data-i18n="nav_water">Water Management</span></button>
+        <button class="nav-item" data-view="expert"><span>👨‍🌾</span><span data-i18n="nav_expert">KVK Expert Help</span></button>
+        <button class="nav-item" data-view="profile"><span>🪪</span><span data-i18n="nav_profile">Profile &amp; History</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="helpline-box">
+          <strong>📞 Kisan Call Centre</strong>
+          <span>1800-180-1551 (Toll-Free)</span>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="topbar-title" class="topbar-title">Farmer Dashboard</h2>
+            <p id="topbar-subtitle" class="topbar-subtitle">Understand Soil → Grow Healthy → Sell Fair</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button id="quick-voice-btn" class="btn btn-soft btn-sm" title="Open Voice Assistant">
+            <span>🎙️</span> <span class="hide-sm" data-i18n="voice_btn">Speak</span>
+          </button>
+
+          <select id="app-lang-select" class="lang-pill" aria-label="Select Language">
+            <option value="en">EN</option>
+            <option value="hi">हिन्दी</option>
+            <option value="kn">ಕನ್ನಡ</option>
+          </select>
+
+          <button id="auth-pill-btn" class="btn btn-outline btn-sm">Sign In</button>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <!-- Views rendered dynamically by modular JS -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Login / Register / 1-Click Demo) -->
+  <div id="auth-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="auth-modal-title">Farmer Account</h3>
+        <button id="auth-modal-close" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="tabs-row">
+        <button id="tab-login" class="tab-btn active">Sign In</button>
+        <button id="tab-register" class="tab-btn">New Farmer Registration</button>
+      </div>
+
+      <div id="auth-error" class="alert alert-danger hidden"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="form-stack">
+        <label>
+          <span>Phone Number or Farmer ID</span>
+          <input type="text" name="phone_or_id" placeholder="e.g. 9876543210 or demo-farmer" required />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <div class="divider-or"><span>or try instantly</span></div>
+        <button type="button" id="modal-demo-btn" class="btn btn-soft btn-full">
+          🚜 Sign In as Demo Farmer (Sample Profile &amp; History)
+        </button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" class="form-stack hidden">
+        <div class="form-grid-2">
+          <label>
+            <span>Full Name *</span>
+            <input type="text" name="full_name" placeholder="e.g. Basavaraj Patil" required />
+          </label>
+          <label>
+            <span>Phone or Farmer ID *</span>
+            <input type="text" name="phone_or_id" placeholder="10-digit mobile or ID" required />
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label>
+            <span>State *</span>
+            <input type="text" name="state" value="Karnataka" required />
+          </label>
+          <label>
+            <span>District *</span>
+            <input type="text" name="district" placeholder="e.g. Mandya" required />
+          </label>
+        </div>
+        <div class="form-grid-3">
+          <label>
+            <span>Taluk / Village</span>
+            <input type="text" name="village_or_taluk" placeholder="Optional" />
+          </label>
+          <label>
+            <span>Land Size (Acres)</span>
+            <input type="number" step="0.1" min="0.1" name="land_size_acres" value="2.0" required />
+          </label>
+          <label>
+            <span>Language</span>
+            <select name="preferred_language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="kn">ಕನ್ನಡ</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          <span>Primary Crops (comma separated)</span>
+          <input type="text" name="primary_crops" value="Tomato, Rice, Sweet Potato" />
+        </label>
+        <label>
+          <span>Create Password (min 6 chars) *</span>
+          <input type="password" name="password" minlength="6" required />
+        </label>
+
+        <div class="privacy-box">
+          <label class="checkbox-row">
+            <input type="checkbox" name="aadhaar_consent" />
+            <span><strong>Optional:</strong> Save only last 4 digits of Aadhaar for KVK/scheme reference (recommended: leave blank; full 12-digit numbers are never stored).</span>
+          </label>
+          <input type="text" name="aadhaar_last4_optional" maxlength="4" placeholder="Optional last 4 digits only (e.g. 4821)" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Create Secure Farmer Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast-box" class="toast-box hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

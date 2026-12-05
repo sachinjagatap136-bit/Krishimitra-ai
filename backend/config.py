@@ -1,0 +1,37 @@
+"""Application configuration for KrishiMitra."""
+
+from __future__ import annotations
+
+import os
+import secrets
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+DATA_DIR = Path(os.environ.get("KRISHIMITRA_DATA_DIR", BASE_DIR / "data"))
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = Path(os.environ.get("KRISHIMITRA_DB_PATH", DATA_DIR / "krishimitra.db"))
+SECRET_FILE = DATA_DIR / ".session_secret"
+
+HOST = os.environ.get("KRISHIMITRA_HOST", "127.0.0.1")
+PORT = int(os.environ.get("KRISHIMITRA_PORT", "8000"))
+
+# Optional external API keys (never hardcoded; read from env or runtime settings)
+RUNTIME_KEYS: dict[str, str] = {
+    "gemini_api_key": os.environ.get("GEMINI_API_KEY", "").strip(),
+    "gemini_model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+    "data_gov_api_key": os.environ.get("DATA_GOV_API_KEY", "").strip(),
+}
+
+
+def get_session_secret() -> bytes:
+    """Return a persistent HMAC secret for signing session tokens."""
+    env_secret = os.environ.get("KRISHIMITRA_SECRET", "").strip()
+    if env_secret:
+        return env_secret.encode("utf-8")
+    if SECRET_FILE.exists():
+        return SECRET_FILE.read_text(encoding="utf-8").strip().encode("utf-8")
+    generated = secrets.token_hex(32)
+    SECRET_FILE.write_text(generated, encoding="utf-8")
+    return generated.encode("utf-8")
