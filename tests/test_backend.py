@@ -24,6 +24,7 @@ from backend.calculators import (
     generate_crop_plan,
     recommend_fertilizers,
 )
+from backend.config import RUNTIME_KEYS
 from backend.server import create_server
 
 
@@ -110,6 +111,8 @@ class TestKrishiMitraCore(unittest.TestCase):
 class TestKrishiMitraHTTP(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        cls._saved_gemini_key = RUNTIME_KEYS.get("gemini_api_key", "")
+        RUNTIME_KEYS["gemini_api_key"] = ""
         cls._tmpdir = tempfile.TemporaryDirectory()
         cls.db_path = Path(cls._tmpdir.name) / "test_krishi.db"
         cls.server = create_server(host="127.0.0.1", port=0, db_path=cls.db_path)
@@ -120,6 +123,7 @@ class TestKrishiMitraHTTP(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls) -> None:
+        RUNTIME_KEYS["gemini_api_key"] = cls._saved_gemini_key
         cls.server.shutdown()
         cls.server.server_close()
         cls._tmpdir.cleanup()

@@ -179,7 +179,7 @@ class KrishiMitraHandler(BaseHTTPRequestHandler):
                         "status": "ok",
                         "service": "KrishiMitra Smart Farmer Assistant",
                         "gemini_configured": bool(RUNTIME_KEYS.get("gemini_api_key")),
-                        "gemini_model": RUNTIME_KEYS.get("gemini_model", "gemini-2.5-flash"),
+                        "gemini_model": RUNTIME_KEYS.get("gemini_model", "gemini-3.5-flash-lite"),
                         "data_gov_configured": bool(RUNTIME_KEYS.get("data_gov_api_key")),
                     },
                 )

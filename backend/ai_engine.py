@@ -27,7 +27,7 @@ def _call_gemini(prompt: str, image_b64: str | None = None, mime_type: str = "im
     api_key = RUNTIME_KEYS.get("gemini_api_key", "").strip()
     if not api_key:
         return None
-    model = RUNTIME_KEYS.get("gemini_model", "gemini-2.5-flash") or "gemini-2.5-flash"
+    model = RUNTIME_KEYS.get("gemini_model", "gemini-3.5-flash-lite") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
 
     parts: list[dict[str, Any]] = [{"text": prompt}]
@@ -83,7 +83,7 @@ def transcribe_audio_message(
         }
 
     lang_label = LANGUAGE_NAMES.get(language, LANGUAGE_NAMES["en"])
-    model = RUNTIME_KEYS.get("gemini_model", "gemini-2.5-flash") or "gemini-2.5-flash"
+    model = RUNTIME_KEYS.get("gemini_model", "gemini-3.5-flash-lite") or "gemini-3.5-flash-lite"
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
     raw_b64 = str(audio_b64).split(",", 1)[-1].strip()
     clean_mime = (mime_type or "audio/webm").split(";")[0].strip()
@@ -173,7 +173,7 @@ def generate_chat_reply(
 
     ai_text = _call_gemini(gemini_prompt)
     if ai_text:
-        return {"reply": ai_text, "ai_mode": f"Gemini AI ({RUNTIME_KEYS.get('gemini_model', 'gemini-2.5-flash')})"}
+        return {"reply": ai_text, "ai_mode": f"Gemini AI ({RUNTIME_KEYS.get('gemini_model', 'gemini-3.5-flash-lite')})"}
 
     # Rich local multilingual agronomic reasoning engine fallback
     q = message.lower()
@@ -364,7 +364,7 @@ def analyze_crop_disease(
                 "organic_treatment": parsed.get("organic_treatment", []),
                 "chemical_treatment": parsed.get("chemical_treatment", []),
                 "prevention": parsed.get("prevention", []),
-                "analysis_mode": f"Gemini Vision AI ({RUNTIME_KEYS.get('gemini_model', 'gemini-2.5-flash')})",
+                "analysis_mode": f"Gemini Vision AI ({RUNTIME_KEYS.get('gemini_model', 'gemini-3.5-flash-lite')})",
                 "visual_telemetry": visual_stats or {},
             }
 

@@ -39,7 +39,7 @@ PORT = int(os.environ.get("KRISHIMITRA_PORT", "8000"))
 # Optional external API keys (never hardcoded; read from env or runtime settings)
 RUNTIME_KEYS: dict[str, str] = {
     "gemini_api_key": os.environ.get("GEMINI_API_KEY", "").strip(),
-    "gemini_model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+    "gemini_model": os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
     "data_gov_api_key": os.environ.get("DATA_GOV_API_KEY", "").strip(),
 }
 
